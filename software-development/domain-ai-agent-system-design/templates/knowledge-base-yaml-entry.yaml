@@ -1,0 +1,146 @@
+# Knowledge Base YAML Entry Template
+
+> Template for each domain condition/entity in the knowledge base.
+> Place one file per entity under `knowledge_base/conditions/`.
+
+## Standard Structure
+
+```yaml
+# knowledge_base/conditions/condition_name.yaml
+name: "中文疾病/状况名称"
+english_name: "English Name"
+category: "疾病分类"  # e.g., 慢性病/精神类/神经系统
+
+# Basic info
+prevalence_in_domain: "该人群中的发病率描述"
+demographics:
+  age_range: "常见年龄段"
+  gender_bias: "性别倾向，如果有"
+  
+# How this condition interacts with the domain (e.g., sleep)
+domain_impact:
+  summary: "一句话总结影响"
+  risk_increase: "风险增加百分比或描述"
+  mechanisms:
+    - "机制1：详细说明"
+    - "机制2：详细说明"
+  common_pattern: "常见的表现模式"
+
+# Common patterns of the domain issue
+domain_patterns:
+  - type: "类型A"
+    description: "描述"
+    frequency: "常见/较常见/少见"
+  - type: "类型B"
+    description: "描述"
+    frequency: "常见/较常见/少见"
+
+# Recommendations
+recommendations:
+  non_drug_first: true  # 是否推荐非药物优先
+  first_line:
+    - "推荐方案1"
+    - "推荐方案2"
+    - "推荐方案3"
+  
+  avoid:
+    - "应避免的方案或药物"
+  
+  preferred_drugs:
+    - name: "药物名"
+      dose: "参考剂量"
+      note: "注意事项"
+    - name: "药物名"
+      dose: "参考剂量"
+      note: "注意事项"
+  
+  caution:
+    - "需警惕的情况"
+    - "需要就医的信号"
+
+# Domain-specific notes
+domain_specific_notes:
+  - "注意事项1"
+  - "注意事项2"
+
+# References
+references:
+  - "参考来源1"
+  - "参考来源2"
+```
+
+## Complete Example: 2型糖尿病
+
+```yaml
+name: "2型糖尿病"
+english_name: "Type 2 Diabetes Mellitus"
+category: "慢性病"
+
+prevalence_in_domain: "约20-30%老年人患有2型糖尿病"
+demographics:
+  age_range: "60岁以上高发"
+  gender_bias: "男女比例接近"
+
+domain_impact:
+  summary: "血糖波动影响自主神经，失眠发生率增加40%"
+  risk_increase: "40%"
+  mechanisms:
+    - "夜间低血糖→觉醒反应，导致睡眠中断"
+    - "糖尿病神经病变→肢体不适感影响入睡"
+    - "夜尿增多（血糖控制不佳时）→睡眠频繁中断"
+  common_pattern: "以入睡困难和睡眠维持障碍为主"
+
+domain_patterns:
+  - type: "入睡困难"
+    description: "躺下后30分钟以上无法入睡，多与血糖波动相关"
+    frequency: "常见"
+  - type: "夜间易醒"
+    description: "每晚醒3次以上，可能因夜间低血糖或夜尿"
+    frequency: "常见"
+  - type: "早醒"
+    description: "凌晨3-4点醒后无法再入睡"
+    frequency: "较常见"
+
+recommendations:
+  non_drug_first: true
+  first_line:
+    - "CBT-I（认知行为疗法）：睡眠限制+刺激控制"
+    - "睡前1小时避免高糖饮食"
+    - "下午4点后不摄入咖啡因"
+    - "规律的有氧运动（餐后散步30分钟）"
+  
+  avoid:
+    - "苯二氮卓类安眠药（增加老年人跌倒风险，可能影响血糖）"
+  
+  preferred_drugs:
+    - name: "褪黑素缓释片"
+      dose: "2mg"
+      note: "适用于入睡困难，与降糖药无明显相互作用"
+    - name: "多塞平(低剂量)"
+      dose: "3-6mg"
+      note: "适用于睡眠维持障碍，需注意抗胆碱副作用"
+  
+  caution:
+    - "睡前血糖＜5.6mmol/L时应适当加餐，排除夜间低血糖"
+    - "如果正在使用胰岛素，调整剂量后需监测夜间血糖"
+    - "持续失眠超过2周应转诊内分泌科+睡眠专科"
+
+domain_specific_notes:
+  - "睡前测一次指尖血糖，排除低血糖是第一步"
+  - "血糖控制不佳时，优先优化降糖方案再看失眠"
+  - "注意：某些降糖药（如二甲双胍）的胃肠道反应可能影响睡眠"
+
+references:
+  - "中国2型糖尿病防治指南(2024版)"
+  - "中国成人失眠诊断与治疗指南(2023版)"
+```
+
+## YAML Design Rules
+
+1. **Use `name` as both the lookup key and display name** — MCP server matches user input against `name` field
+2. **Keep `domain_impact.summary` short (under 50 chars)** — used in quick overview results
+3. **`mechanisms` list = 2-4 items max** — too many dilute the key message
+4. **`first_line` recommendations = concrete, actionable items** — not generic advice
+5. **`avoid` items always have a reason in parentheses** — so the agent can explain WHY
+6. **`preferred_drugs` entries always have `note`** — safety context is critical
+7. **Add new conditions by copying the template and filling fields** — consistency across entries makes automated processing easier

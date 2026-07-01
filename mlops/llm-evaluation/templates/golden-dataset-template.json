@@ -1,0 +1,34 @@
+{
+  "report_title": "{Project Name} LLM Evaluation — Golden Dataset v{version}",
+  "version": "1.0",
+  "date": "{YYYY-MM-DD}",
+  "project": "{Project Name}",
+  "description": "Golden Dataset for evaluating LLM performance on domain-specific tasks.",
+  "total_cases": 100,
+  "statistics": {
+    "domain_a": {"count": 20, "range": "A01-A20"},
+    "domain_b": {"count": 20, "range": "B01-B20"},
+    "domain_c": {"count": 20, "range": "C01-C20"},
+    "domain_d": {"count": 20, "range": "D01-D20"},
+    "domain_e": {"count": 20, "range": "E01-E20"}
+  },
+  "evaluation_criteria": {
+    "dimension_1_name": {"weight": 0.40, "description": "..."},
+    "dimension_2_name": {"weight": 0.30, "description": "..."},
+    "dimension_3_name": {"weight": 0.20, "description": "..."},
+    "dimension_4_name": {"weight": 0.10, "description": "..."}
+  },
+  "cases": [
+    {
+      "id": "A01",
+      "input": "Case description / input to the LLM",
+      "expected_contain": [
+        "Key point 1 the answer must include",
+        "Key point 2",
+        "Key point 3"
+      ],
+      "disease": "Related disease / condition",
+      "domain": ["knowledge-base-1", "knowledge-base-2"]
+    }
+  ]
+}
